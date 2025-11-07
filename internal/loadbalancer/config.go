@@ -30,6 +30,7 @@ type configData struct {
 	FrontendControlPlanePort string
 	BackendControlPlanePort  string
 	BackendServers           map[string]backendServer
+	IPv4                     bool
 	IPv6                     bool
 }
 
@@ -71,9 +72,11 @@ frontend stats
   stats admin if TRUE
 
 frontend control-plane
+  {{- if .IPv4 }}
   bind *:{{ .FrontendControlPlanePort }}
-  {{ if .IPv6 -}}
-  bind :::{{ .FrontendControlPlanePort }};
+  {{- end }}
+  {{- if .IPv6 }}
+  bind :::{{ .FrontendControlPlanePort }}
   {{- end }}
   default_backend kube-apiservers
 
